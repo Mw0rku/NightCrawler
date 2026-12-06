@@ -23,6 +23,7 @@ class Player():
         for i in range(4):
             frame =  player.subsurface(i * frame_width, 0, frame_width, frame_height)
             self.image = pygame.transform.scale(player, (100,100))
+            self.frames.append(frame)
 
 
 
