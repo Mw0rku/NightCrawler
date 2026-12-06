@@ -105,6 +105,16 @@ class Player():
                     self.hitbox.top = tile.bottom
                     self.vel_y  = 0
 
+        if self.hitbox.left  < 0:
+            self.hitbox.left = 0
+
+        if self.hitbox.right > screen_width:
+            self.hitbox.right = screen_width
+
+        if self.hitbox.top < 0:
+            self.hitbox.top = 0
+            self.vel_y = 0
+
         if self.direction == 1:
             self.rect.x = self.hitbox.x - 15
         else:
@@ -146,7 +156,7 @@ class World():
 
 
 world  = World()
-player = Player(500,screen_height - 100 )
+player = Player(500,screen_height - 140 )
 
 clock = pygame.time.Clock()
 
