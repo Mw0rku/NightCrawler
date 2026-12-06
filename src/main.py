@@ -129,7 +129,7 @@ class Campfire():
     def __init__(self,x,y):
         campfire = pygame.image.load("../assets/sprites/campfire.png").convert_alpha()
 
-        self.frames[]
+        self.frames = []
 
         frame_width = campfire.get_width()//4
         frame_height = campfire.get_height()
@@ -161,9 +161,8 @@ class Campfire():
             self.last_update = current_time
 
         self.image = self.frames[self.index]
-        
-        screen.blit(self.image,self.rect)
 
+        screen.blit(self.image,self.rect)
 
 class World():
     def __init__(self):
@@ -180,6 +179,8 @@ class World():
             pygame.Rect(450, 125, 200, 25)
         ]
 
+        self.campfire  = Campfire(850, 850)
+
         self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
 
@@ -190,6 +191,8 @@ class World():
 
         for tile in self.tile_list:
             pygame.draw.rect(screen, (150,150,150), tile)
+
+        self.campfire.update()
 
 
 
