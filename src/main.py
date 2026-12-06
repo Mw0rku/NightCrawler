@@ -125,18 +125,20 @@ class Player():
         screen.blit(self.image, self.rect)
         pygame.draw.rect(screen, (255,255,255), self.hitbox, 2)
 
+class Campfire():
+    def __init__(self,x,y):
+        campfire = pygame.image.load("../assets/sprites/campfire.png").convert_alpha()
 
 class World():
     def __init__(self):
         self.tile_list =  [
             pygame.Rect(0, 950, 1000, 50),
-            pygame.Rect(50, 875, 200, 25),
-            pygame.Rect(350, 725, 200, 25),
+            pygame.Rect(300, 875, 200, 25),
+            pygame.Rect(650, 725, 200, 25),
             pygame.Rect(0, 575, 200, 25),
             pygame.Rect(175, 475, 25,100),
             pygame.Rect(400, 575, 200, 25),
             pygame.Rect(350, 425, 200, 25),
-            pygame.Rect(100, 350, 200, 25),
             pygame.Rect(600, 275, 200, 25),
             pygame.Rect(150, 200, 200, 25),
             pygame.Rect(450, 125, 200, 25)
