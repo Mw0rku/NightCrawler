@@ -125,6 +125,9 @@ class Player():
 
         for torch in world.torches:
             if self.hitbox.colliderect(torch.rect):
+                if torch.collected == False and self.carrying_torch == False:
+                    torch.colleceted = True
+                    self.carrying_torch = True
 
         screen.blit(self.image, self.rect)
 
