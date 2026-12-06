@@ -32,7 +32,8 @@ class Player():
             self.rect.x = x
             self.rect.y = y
 
-
+            self.last_update = pygame.time.get_ticks()
+            self.animation_speed = 100
 
     def update(self):
         screen.blit(self.image, self.rect)
