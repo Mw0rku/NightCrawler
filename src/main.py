@@ -13,6 +13,7 @@ pygame.display.set_caption('Platformer')
 class Player():
     def __init__(self, x, y)
         player = pygame.image.load("../assets/sprites/player.png")
+        self.image = pygame.transform.scale(img, (40,80))
 
 run = True
 while run == True:
