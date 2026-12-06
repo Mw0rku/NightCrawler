@@ -71,7 +71,10 @@ class Player():
             if  self.index >= len(self.frames):
                 self.index = 0
 
-            self.image = self.frames[self.index]
+            if self.direction = 1:
+                self.image = self.Rframes[self.index]
+            elif self.direction = -1:
+                self.image = self.Lframes[self.index]    
             self.last_update = current_time
 
         self.rect.x += dx
