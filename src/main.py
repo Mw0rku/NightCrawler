@@ -28,6 +28,10 @@ class Player():
             self.index = 0
             self.image = self.frames[self.index]
 
+            self.rect =  self.image.get_rect()
+            self.rect.x = x
+            self.rect.y = y
+
 
 
     def update(self):
