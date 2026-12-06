@@ -29,6 +29,7 @@ run = True
 while run == True:
 
     clock.tick(60)
+    scren.fill((0,0,0))
 
     player.update()
     for event in  pygame.event.get():
