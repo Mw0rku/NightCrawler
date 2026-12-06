@@ -99,11 +99,15 @@ class World():
 
         self.background = pygame.imamge.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
-        
+
+        def draw(self):
+            for y in range(0, screen_height, 100):
+                for x in range(0, screen_width, 100):
+                    screen.blit(self.background, (x,y))
 
 
 
-
+world  = World()
 player = Player(500,screen_height - 100 )
 
 clock = pygame.time.Clock()
@@ -114,6 +118,7 @@ while run == True:
     clock.tick(60)
     screen.fill((0,0,0))
 
+    world.draw()
     player.update()
     for event in  pygame.event.get():
         if event.type  == pygame.QUIT:
