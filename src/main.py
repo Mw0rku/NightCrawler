@@ -41,6 +41,7 @@ class Player():
         self.hitbox = pygame.Rect(x + 15, y + 15, 25, 75)
         self.last_update = pygame.time.get_ticks()
         self.animation_speed = 100
+        self.carrying_torch = False
 
     def update(self, world):
         dx = 0
