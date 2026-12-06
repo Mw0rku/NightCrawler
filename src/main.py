@@ -14,12 +14,15 @@ class Player():
     def __init__(self, x, y):
         player = pygame.image.load("../assets/sprites/player.png").convert_alpha()
         
-        self.image = pygame.transform.scale(player, (100,100))
 
         self.frames = []
 
         frame_width = player.get_width() // 4
         frame_height = player.get_height()
+
+        for i in range(4):
+            frame =  player.subsurface(i * frame_width, 0, frame_width, frame_height)
+            self.image = pygame.transform.scale(player, (100,100))
 
 
 
