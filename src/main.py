@@ -221,6 +221,13 @@ class World():
 
         self.campfire  = Campfire(850, 850)
 
+        self.torches = [
+            Torch(375, 825),
+            Torch(725, 225),
+            Torch(100, 525),
+            Torch(525, 75)
+        ]
+
         self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
 
