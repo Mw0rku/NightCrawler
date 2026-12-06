@@ -25,6 +25,8 @@ player = Player(500,screen_height - 800 )
 
 run = True
 while run == True:
+
+    player.update()
     for event in  pygame.event.get():
         if event.type  == pygame.QUIT:
             run = False
