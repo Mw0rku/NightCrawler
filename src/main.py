@@ -49,6 +49,8 @@ class Player():
         if (key[pygame.K_UP] or key[pygame.K_w]) and self.jumped == False:
             self.vel_y = -15
             self.jumped == True
+        if (key[pygame.K_UP] or key[pygame.K_w]):
+            self.jumped == False
 
         self.val_y += 1
         if self.vel_y > 10:
