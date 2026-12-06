@@ -139,6 +139,20 @@ class Campfire():
             frame = pygame.transform.scale(frame, (100, 100))
             self.frames.append(frame)
 
+        self.index = 0
+        self.image = self.frames[self.index]
+
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+
+        self.last_update = pygame.time.get_ticks()
+        self.animation_speed = 100
+
+    def update(self):
+        current_time = pygame.time.get_ticks()
+        
+
 class World():
     def __init__(self):
         self.tile_list =  [
