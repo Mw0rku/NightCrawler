@@ -40,10 +40,12 @@ class Player():
         dy = 0
 
         key = pygame.key.get_pressed()
-        if key[pygame.K_LEFT]:
+        if key[pygame.K_LEFT] or key[pygame.K_a]:
             dx -= 5
-        if key[pygame.K_RIGHT]:
+        if key[pygame.K_RIGHT] or key[pygame.K_d]:
                     dx += 5
+        if key[pygame.K_UP] or key[pygame.K_w]:
+                    dy -= 5
 
         current_time = pygame.time.get_ticks()
 
