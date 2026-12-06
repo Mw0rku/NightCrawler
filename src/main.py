@@ -123,6 +123,9 @@ class Player():
 
         self.rect.y = self.hitbox.y - 15
 
+        for torch in world.torches:
+            if self.hitbox.colliderect(torch.rect):
+
         screen.blit(self.image, self.rect)
 
 class Campfire():
@@ -183,7 +186,6 @@ class Torch():
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
-        self.collected = False
 
         self.collected = False
         self.last_update = pygame.time.get_ticks()
