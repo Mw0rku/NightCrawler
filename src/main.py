@@ -22,7 +22,7 @@ class Player():
 
         for i in range(4):
             frame =  player.subsurface(i * frame_width, 0, frame_width, frame_height)
-            frame = pygame.transform.scale(player, (100,100))
+            frame = pygame.transform.scale(frame, (100,100))
             self.frames.append(frame)
 
         self.index = 0
@@ -36,6 +36,14 @@ class Player():
         self.animation_speed = 100
 
     def update(self):
+        dx = 0
+        dy = 0
+
+        key = pygame.key.get_pressed()
+        if key[pygame.K_LEFT]:
+            dx -= 5
+        if key[pygame.K_RIGHT]:
+                    dx += 5
 
         current_time = pygame.time.get_ticks()
 
