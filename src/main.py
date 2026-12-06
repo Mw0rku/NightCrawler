@@ -241,6 +241,9 @@ class World():
 
         self.campfire.update()
 
+        for  torch in self.torches:
+            torch.update()
+
 
 
 world  = World()
