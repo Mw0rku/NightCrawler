@@ -82,28 +82,42 @@ class Player():
         self.rect.y += dy
 
         if self.direction == 1:
-            self.hitbox.x = self.rect.x + 18
+            self.hitbox.x = self.rect.x + 15
         else:
-            self.hitbox.x = self.rect.x + 58
+            self.hitbox.x = self.rect.x + 60
 
-        self.hitbox.y = self.rect.y + 19
+        self.hitbox.y = self.rect.y + 15
 
         screen.blit(self.image, self.rect)
         pygame.draw.rect(screen, (255,255,255), self.hitbox, 2)
 
-        screen.blit(self.image, self.rect)
 
 class World():
-    def __init__(self, data):
-        self.tile_list =  []
+    def __init__(self):
+        self.tile_list =  [
+            pygame.Rect(0, 950, 1000, 50),
+            pygame.Rect(50, 875, 200, 25),
+            pygame.Rect(350, 725, 200, 25),
+            pygame.Rect(0, 575, 200, 25),
+            pygame.Rect(175, 475, 25,100),
+            pygame.Rect(400, 575, 200, 25),
+            pygame.Rect(350, 425, 200, 25),
+            pygame.Rect(100, 350, 200, 25),
+            pygame.Rect(600, 275, 200, 25),
+            pygame.Rect(150, 200, 200, 25),
+            pygame.Rect(450, 125, 200, 25)
+        ]
 
-        self.background = pygame.imamge.load("../assets/sprites/Background.png").convert()
+        self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
 
-        def draw(self):
-            for y in range(0, screen_height, 100):
-                for x in range(0, screen_width, 100):
-                    screen.blit(self.background, (x,y))
+    def draw(self):
+        for y in range(0, screen_height, 100):
+            for x in range(0, screen_width, 100):
+                screen.blit(self.background, (x,y))
+
+        for tile in self.tile_list:
+            pygame.draw.rect(screen, (150,150,150), tile)
 
 
 
