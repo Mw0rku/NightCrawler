@@ -36,6 +36,7 @@ class Player():
         self.rect.y = y
         self.vel_y = 0
         self.jumped = False
+        self.direction = 0
 
         self.last_update = pygame.time.get_ticks()
         self.animation_speed = 100
@@ -47,8 +48,10 @@ class Player():
         key = pygame.key.get_pressed()
         if key[pygame.K_LEFT] or key[pygame.K_a]:
             dx -= 5
+            self.direction = -1
         if key[pygame.K_RIGHT] or key[pygame.K_d]:
             dx += 5
+            self.direction = 1
         if (key[pygame.K_UP] or key[pygame.K_w]) and self.jumped == False:
             self.vel_y = -15
             self.jumped = True
