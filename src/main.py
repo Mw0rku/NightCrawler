@@ -36,8 +36,8 @@ class Player():
         self.rect.y = y
         self.vel_y = 0
         self.jumped = False
-        self.direction = 0
-
+        self.direction = 1
+        self.hitbox = pygame.Rect(x + 15, y + 15, 25, 75)
         self.last_update = pygame.time.get_ticks()
         self.animation_speed = 100
 
@@ -71,14 +71,25 @@ class Player():
             if  self.index >= len(self.Rframes):
                 self.index = 0
 
-            if self.direction == 1:
-                self.image = self.Rframes[self.index]
-            elif self.direction == -1:
-                self.image = self.Lframes[self.index]    
             self.last_update = current_time
+
+        if self.direction == 1:
+            self.image = self.Rframes[self.index]
+        elif self.direction == -1:
+            self.image = self.Lframes[self.index]    
 
         self.rect.x += dx
         self.rect.y += dy
+
+        if self.direction == 1:
+            self.hitbox.x = self.rect.x + 18
+        else:
+            self.hitbox.x = self.rect.x + 58
+
+        self.hitbox.y = self.rect.y + 19
+
+        screen.blit(self.image, self.rect)
+        pygame.draw.rect(screen, (255,255,255), self.hitbox, 2)
 
         screen.blit(self.image, self.rect)
 
