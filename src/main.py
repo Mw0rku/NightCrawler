@@ -32,6 +32,7 @@ class Player():
         self.rect.x = x
         self.rect.y = y
         self.vel_y = 0
+        self.jumped = False
 
         self.last_update = pygame.time.get_ticks()
         self.animation_speed = 100
@@ -45,8 +46,9 @@ class Player():
             dx -= 5
         if key[pygame.K_RIGHT] or key[pygame.K_d]:
             dx += 5
-        if key[pygame.K_UP] or key[pygame.K_w]:
+        if (key[pygame.K_UP] or key[pygame.K_w]) and self.jumped == False:
             self.vel_y = -15
+            self.jumped == True
 
         self.val_y += 1
         if self.vel_y > 10:
