@@ -23,8 +23,12 @@ class Player():
 
 player = Player(500,screen_height - 100 )
 
+clock = pygame.time.Clock()
+
 run = True
 while run == True:
+
+    clock.tick(60)
 
     player.update()
     for event in  pygame.event.get():
