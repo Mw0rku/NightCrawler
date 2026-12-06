@@ -22,18 +22,18 @@ class Player():
 
         for i in range(4):
             frame =  player.subsurface(i * frame_width, 0, frame_width, frame_height)
-            self.image = pygame.transform.scale(player, (100,100))
+            frame = pygame.transform.scale(player, (100,100))
             self.frames.append(frame)
 
-            self.index = 0
-            self.image = self.frames[self.index]
+        self.index = 0
+        self.image = self.frames[self.index]
 
-            self.rect =  self.image.get_rect()
-            self.rect.x = x
-            self.rect.y = y
+        self.rect =  self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
 
-            self.last_update = pygame.time.get_ticks()
-            self.animation_speed = 100
+        self.last_update = pygame.time.get_ticks()
+        self.animation_speed = 100
 
     def update(self):
 
@@ -58,7 +58,7 @@ run = True
 while run == True:
 
     clock.tick(60)
-    scren.fill((0,0,0))
+    screen.fill((0,0,0))
 
     player.update()
     for event in  pygame.event.get():
