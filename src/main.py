@@ -25,6 +25,9 @@ class Player():
             self.image = pygame.transform.scale(player, (100,100))
             self.frames.append(frame)
 
+            self.index = 0
+            self.image = self.frames[self.index]
+
 
 
     def update(self):
