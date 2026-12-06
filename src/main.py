@@ -105,6 +105,16 @@ class Player():
                     self.hitbox.top = tile.bottom
                     self.vel_y  = 0
 
+        if self.direction == 1:
+            self.rect.x = self.hitbox.x - 15
+        else:
+            self.rect.x = self.hitbox.x - 60
+
+        self.rect.y = self.hitbox.y - 15
+
+        screen.blit(self.image, self.rect)
+        pygame.draw.rect(screen, (255,255,255), self.hitbox, 2)
+
 
 class World():
     def __init__(self):
