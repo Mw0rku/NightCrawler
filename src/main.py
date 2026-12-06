@@ -48,6 +48,9 @@ class Player():
         if key[pygame.K_UP] or key[pygame.K_w]:
             self.vel_y = -15
 
+        self.val_y += 1
+        if self.vel_y > 10:
+            self.vel_y = 10
         dy += self.vel_y
 
         current_time = pygame.time.get_ticks()
