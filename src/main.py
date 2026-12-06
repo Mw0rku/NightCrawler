@@ -151,7 +151,19 @@ class Campfire():
 
     def update(self):
         current_time = pygame.time.get_ticks()
+
+        if current_time - self.last_update >= self.animation_speed:
+            self.index += 1
+
+            if self.index >= len(self.frames):
+                self.index = 0
+
+            self.last_update = current_time
+
+        self.image = self.frames[self.index]
         
+        screen.blit(self.image,self.rect)
+
 
 class World():
     def __init__(self):
