@@ -129,6 +129,16 @@ class Campfire():
     def __init__(self,x,y):
         campfire = pygame.image.load("../assets/sprites/campfire.png").convert_alpha()
 
+        self.frames[]
+
+        frame_width = campfire.get_width()//4
+        frame_height = campfire.get_height()
+
+        for i in range(4):
+            frame = campfire.subsurface(i * frame_width, 0, frame_width, frame_height)
+            frame = pygame.transform.scale(frame, (100, 100))
+            self.frames.append(frame)
+
 class World():
     def __init__(self):
         self.tile_list =  [
