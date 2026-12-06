@@ -42,7 +42,7 @@ class Player():
         self.last_update = pygame.time.get_ticks()
         self.animation_speed = 100
 
-    def update(self):
+    def update(self, world):
         dx = 0
         dy = 0
 
@@ -80,18 +80,15 @@ class Player():
         elif self.direction == -1:
             self.image = self.Lframes[self.index]    
 
-        self.rect.x += dx
-        self.rect.y += dy
+        self.hitbox.x += dx
 
-        if self.direction == 1:
-            self.hitbox.x = self.rect.x + 15
-        else:
-            self.hitbox.x = self.rect.x + 60
+        for tile in world.tile_list:
+            if self.hitbox.colliderect(tile):
 
-        self.hitbox.y = self.rect.y + 15
-
-        screen.blit(self.image, self.rect)
-        pygame.draw.rect(screen, (255,255,255), self.hitbox, 2)
+                if dx > 0:
+                    self.hitbox.right = tile.left
+                if dx < 0:
+                    self.hitbox.left = tile.right    
 
 
 class World():
@@ -135,7 +132,7 @@ while run == True:
     screen.fill((0,0,0))
 
     world.draw()
-    player.update()
+    player.update(world)
     for event in  pygame.event.get():
         if event.type  == pygame.QUIT:
             run = False
