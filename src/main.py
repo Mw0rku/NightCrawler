@@ -123,7 +123,6 @@ class Player():
         self.rect.y = self.hitbox.y - 15
 
         screen.blit(self.image, self.rect)
-        pygame.draw.rect(screen, (255,255,255), self.hitbox, 2)
 
 class Campfire():
     def __init__(self,x,y):
@@ -170,7 +169,7 @@ class Torch():
 
         self.frames = []
 
-        frame_width = torch.get_width() // 4
+        frame_width = torch.get_width() // 2
         frame_height = torch.get_height()
 
         for i in range(2):
@@ -186,7 +185,7 @@ class Torch():
 
         self.collected = False
         self.last_update = pygame.time.get_ticks()
-        self.animation_speed = 100
+        self.animation_speed = 150
 
     def update(self):
         current_time = pygame.time.get_ticks()
