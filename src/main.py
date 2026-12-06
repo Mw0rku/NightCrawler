@@ -88,7 +88,22 @@ class Player():
                 if dx > 0:
                     self.hitbox.right = tile.left
                 if dx < 0:
-                    self.hitbox.left = tile.right    
+                    self.hitbox.left = tile.right 
+
+        self.hitbox.y += dy
+        self.grounded = False
+
+        for tile in world.tile_list:
+            if self.hitbox.colliderect(tile):
+
+                if dy > 0:
+                    self.hitbox.bottom = tile.top
+                    self.vel_y = 0
+                    self.grounded = True
+
+                elif dy < 0:
+                    self.hitbox.top = tile.bottom
+                    self.vel_y  = 0
 
 
 class World():
