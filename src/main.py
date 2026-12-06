@@ -136,7 +136,7 @@ class Campfire():
 
         for i in range(4):
             frame = campfire.subsurface(i * frame_width, 0, frame_width, frame_height)
-            frame = pygame.transform.scale(frame, (100, 100))
+            frame = pygame.transform.scale(frame, (150, 150))
             self.frames.append(frame)
 
         self.index = 0
@@ -164,6 +164,26 @@ class Campfire():
 
         screen.blit(self.image,self.rect)
 
+class Torch():
+    def __init__(self,x,y):
+        torch = pygame.image.load("../assets/sprites/Torch.png")
+
+        self.frames = []
+
+        frame_width = torch.get_width() // 4
+        frame_height = torch.get_height()
+
+        for i in range(2):
+            frame = torch.subsurface(i * frame_width, 0, frame_width, frame_height)
+            frame = pygame.transform.scale(frame, (50, 50))
+            self.frames.append(frame)
+
+        self.index = 0
+        self.image = self.frames[self.index]
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+
 class World():
     def __init__(self):
         self.tile_list =  [
@@ -173,7 +193,7 @@ class World():
             pygame.Rect(0, 575, 200, 25),
             pygame.Rect(175, 475, 25,100),
             pygame.Rect(400, 575, 200, 25),
-            pygame.Rect(350, 425, 200, 25),
+            pygame.Rect(400, 425, 200, 25),
             pygame.Rect(600, 275, 200, 25),
             pygame.Rect(150, 200, 200, 25),
             pygame.Rect(450, 125, 200, 25)
