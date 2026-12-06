@@ -126,7 +126,7 @@ class Player():
         for torch in world.torches:
             if self.hitbox.colliderect(torch.rect):
                 if torch.collected == False and self.carrying_torch == False:
-                    torch.colleceted = True
+                    torch.collected = True
                     self.carrying_torch = True
 
         screen.blit(self.image, self.rect)
@@ -233,6 +233,8 @@ class World():
             Torch(100, 525),
             Torch(525, 75)
         ]
+
+        self.toches_deposited = 0
 
         self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
