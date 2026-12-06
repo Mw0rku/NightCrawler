@@ -29,7 +29,7 @@ class Player():
             self.Lframes.append(lframe)
 
         self.index = 0
-        self.image = self.frames[self.index]
+        self.image = self.Rframes[self.index]
 
         self.rect =  self.image.get_rect()
         self.rect.x = x
@@ -68,12 +68,12 @@ class Player():
         if  current_time - self.last_update >= self.animation_speed:
             self.index += 1
 
-            if  self.index >= len(self.frames):
+            if  self.index >= len(self.Rframes):
                 self.index = 0
 
-            if self.direction = 1:
+            if self.direction == 1:
                 self.image = self.Rframes[self.index]
-            elif self.direction = -1:
+            elif self.direction == -1:
                 self.image = self.Lframes[self.index]    
             self.last_update = current_time
 
