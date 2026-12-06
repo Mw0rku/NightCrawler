@@ -41,7 +41,10 @@ class Player():
 
         if  current_time - self.last_update >= self.animation_speed:
             self.index +=
-            
+
+            if  self.index >= len(self.frames):
+                self.index = 0
+                
         screen.blit(self.image, self.rect)
 
 player = Player(500,screen_height - 100 )
