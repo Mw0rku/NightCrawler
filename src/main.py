@@ -15,15 +15,18 @@ class Player():
         player = pygame.image.load("../assets/sprites/player.png").convert_alpha()
         
 
-        self.frames = []
+        self.Rframes = []
+        self.Lframes = []
 
         frame_width = player.get_width() // 4
         frame_height = player.get_height()
 
         for i in range(4):
             frame =  player.subsurface(i * frame_width, 0, frame_width, frame_height)
-            frame = pygame.transform.scale(frame, (100,100))
-            self.frames.append(frame)
+            rframe = pygame.transform.scale(frame, (100,100))
+            self.Rframes.append(rframe)
+            lframe = pygame.transform.flip(rframe, True, False)
+            self.Lframes.append(lframe)
 
         self.index = 0
         self.image = self.frames[self.index]
@@ -48,7 +51,7 @@ class Player():
             dx += 5
         if (key[pygame.K_UP] or key[pygame.K_w]) and self.jumped == False:
             self.vel_y = -15
-            self.jumped == True
+            self.jumped = True
         if (key[pygame.K_UP] or key[pygame.K_w]) == False:
             self.jumped = False
 
