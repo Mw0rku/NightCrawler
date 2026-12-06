@@ -93,6 +93,17 @@ class Player():
 
         screen.blit(self.image, self.rect)
 
+class World():
+    def __init__(self, data):
+        self.tile_list =  []
+
+        self.background = pygame.imamge.load("../assets/sprites/Background.png").convert()
+        self.background = pygame.transform.scale(self.background, (100,100))
+        
+
+
+
+
 player = Player(500,screen_height - 100 )
 
 clock = pygame.time.Clock()
