@@ -13,10 +13,15 @@ pygame.display.set_caption('Platformer')
 class Player():
     def __init__(self, x, y):
         player = pygame.image.load("../assets/sprites/player.png").convert_alpha()
+        
         self.image = pygame.transform.scale(player, (100,100))
-        self.rect = self.image.get_rect()
-        self.rect.x = x
-        self.rect.y = y
+
+        self.frames = []
+
+        frame_width = player.get_width() // 4
+        frame_height = player.get_height()
+
+
 
     def update(self):
         screen.blit(self.image, self.rect)
