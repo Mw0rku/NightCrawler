@@ -31,6 +31,7 @@ class Player():
         self.rect =  self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
+        self.vel_y = 0
 
         self.last_update = pygame.time.get_ticks()
         self.animation_speed = 100
@@ -43,9 +44,11 @@ class Player():
         if key[pygame.K_LEFT] or key[pygame.K_a]:
             dx -= 5
         if key[pygame.K_RIGHT] or key[pygame.K_d]:
-                    dx += 5
+            dx += 5
         if key[pygame.K_UP] or key[pygame.K_w]:
-                    dy -= 5
+            self.vel_y = -15
+
+        dy += self.vel_y
 
         current_time = pygame.time.get_ticks()
 
