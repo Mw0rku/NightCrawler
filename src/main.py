@@ -36,6 +36,7 @@ class Player():
         self.rect.y = y
         self.vel_y = 0
         self.jumped = False
+        self.grounded = False
         self.direction = 1
         self.hitbox = pygame.Rect(x + 15, y + 15, 25, 75)
         self.last_update = pygame.time.get_ticks()
@@ -52,9 +53,10 @@ class Player():
         if key[pygame.K_RIGHT] or key[pygame.K_d]:
             dx += 5
             self.direction = 1
-        if (key[pygame.K_UP] or key[pygame.K_w]) and self.jumped == False:
-            self.vel_y = -15
+        if (key[pygame.K_UP] or key[pygame.K_w]) and self.jumped == False and self.grounded == True:
+            self.vel_y = -20
             self.jumped = True
+            self.grounded = False
         if (key[pygame.K_UP] or key[pygame.K_w]) == False:
             self.jumped = False
 
