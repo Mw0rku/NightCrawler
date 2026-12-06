@@ -40,11 +40,14 @@ class Player():
         current_time = pygame.time.get_ticks()
 
         if  current_time - self.last_update >= self.animation_speed:
-            self.index +=
+            self.index += 1
 
             if  self.index >= len(self.frames):
                 self.index = 0
-                
+
+            self.image = self.frames[self.index]
+            self.last_update = current_time
+
         screen.blit(self.image, self.rect)
 
 player = Player(500,screen_height - 100 )
