@@ -18,6 +18,9 @@ class Player():
         self.rect.x = x
         self.rect.y = y
 
+    def update(self):
+        screen.blit(self.image, self.rect)
+
 player = Player(500,screen_height - 800 )
 
 run = True
