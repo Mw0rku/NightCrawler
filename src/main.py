@@ -56,6 +56,9 @@ class Player():
             self.image = self.frames[self.index]
             self.last_update = current_time
 
+        self.rect.x += dx
+        self.rect.y += dy
+
         screen.blit(self.image, self.rect)
 
 player = Player(500,screen_height - 100 )
