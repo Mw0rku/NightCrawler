@@ -4,12 +4,19 @@ The player can only carry one torch at a given time and must successfully deposi
 
 # Features
  Player movement
+ 
  Gravity
+ 
  Object collisons
+ 
  Dynamic lighting
+ 
  Torch collection/deposition
+ 
  Background music
+ 
  End screen
+ 
 
 # Controls
   W/up arrow = Jump
