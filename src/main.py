@@ -143,6 +143,7 @@ class Player():
 
                 if world.torches_deposited == len(world.torches):
                     world.end_reveal = True
+                    pygame.mixer.music.fadeout(2500)
 
 
         screen.blit(self.image, self.rect)
