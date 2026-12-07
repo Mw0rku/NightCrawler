@@ -274,7 +274,6 @@ class World():
 
             pygame.draw.circle(
                 light, (0,0,0, brightness), (radius, radius), r)
-            )
 
         return light
 
@@ -282,12 +281,12 @@ class World():
 
         self.darkness.fill((0,0,0,255))
 
-        if self.previous_deposited != self.torches_deposited
+        if self.previous_deposited != self.torches_deposited:
 
-        radius = 100 + self.torches_deposited * 200
-        self.campfire_light= self.gradiant_light(radius)
+            radius = 100 + self.torches_deposited * 200
+            self.campfire_light= self.gradiant_light(radius)
 
-        self.previous_deposited = self.torches_deposited
+            self.previous_deposited = self.torches_deposited
 
         player_rect =  self.player_light.get_rect(
             center= player.hitbox.center
