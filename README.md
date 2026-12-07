@@ -3,27 +3,27 @@ A 2D platformer created used pygame that requires the player to navigate a dark 
 The player can only carry one torch at a given time and must successfully deposit each torch in order to complete the game. Each deposit will grant the player with more room visibility 
 
 # Features
- Player movement
+ - Player movement
  
- Gravity
+ - Gravity
  
- Object collisons
+ - Object collisons
  
- Dynamic lighting
+ - Dynamic lighting
  
- Torch collection/deposition
+ - Torch collection/deposition
  
- Background music
+ - Background music
  
- End screen
+ - End screen
  
 
 # Controls
-  W/up arrow = Jump
+  - W/up arrow = Jump
   
-  A/left arrow = left
+  - A/left arrow = left
   
-  D/right arrow = right
+  - D/right arrow = right
   
 
 Torches are automatically picked up/deposited when interactred with by the player (running into them)
