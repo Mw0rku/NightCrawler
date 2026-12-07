@@ -272,7 +272,9 @@ class World():
 
         pygame.draw.circle(self.darkness, (0,0,0,0), player.hitbox.center,100)
 
-        
+        radius = 150 + self.torches_deposited * 200
+
+        pygame.draw.circle(self.darkness, (0,0,0,0), self.campfire.rect.center ,radius)
 
 
 
