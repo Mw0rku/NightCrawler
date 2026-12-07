@@ -301,6 +301,9 @@ class World():
             center= self.campfire.rect.center
         )
 
+        self.darkness.blit(
+            self.campfire_light, campfire_rect, special_flags=pygame.BLEND_RGBA_SUB
+        )
 
         screen.blit(self.darkness, (0,0))
 
