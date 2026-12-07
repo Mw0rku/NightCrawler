@@ -266,6 +266,10 @@ class World():
         for  torch in self.torches:
             torch.update()
 
+    def lighting(self, player):
+
+        self.darkness.fill((0,0,0,255))
+
 
 
 world  = World()
