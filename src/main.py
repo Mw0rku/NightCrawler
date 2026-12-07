@@ -276,6 +276,8 @@ class World():
 
         pygame.draw.circle(self.darkness, (0,0,0,0), self.campfire.rect.center ,radius)
 
+        screen.blit(self.darkness, (0,0))
+
 
 
 world  = World()
