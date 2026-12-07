@@ -293,6 +293,10 @@ class World():
             center= player.hitbox.center
         )
 
+        self.darkness.blit(
+            self.player_light, player_rect, special_flags=pygame.BLEND_RGBA_SUB
+        )
+
 
         screen.blit(self.darkness, (0,0))
 
