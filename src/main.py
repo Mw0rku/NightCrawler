@@ -270,6 +270,10 @@ class World():
 
         self.darkness.fill((0,0,0,255))
 
+        pygame.draw.circle(self.darkness, (0,0,0,0), player.hitbox.center,100)
+
+        
+
 
 
 world  = World()
