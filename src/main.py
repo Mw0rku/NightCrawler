@@ -263,6 +263,17 @@ class World():
 
         self.campfire.update()
 
+    def gradiant_light(self, radius):
+        light = pygame.Surface((radius * 2, radius * 2), pygame.SRCALPHA)
+
+        for r in range(radius, 0, -1):
+            brightness = int(255 * (1-r/radius))
+
+            pygame.draw.circle(
+                light, (0,0,0, brightness), (radius, radius), r)
+            )
+
+        return light
 
     def lighting(self, player):
 
@@ -290,7 +301,6 @@ run = True
 while run == True:
 
     clock.tick(60)
-    screen.fill((0,0,0))
 
     if world.end_reveal == False:
         world.draw()
@@ -298,6 +308,8 @@ while run == True:
         world.lighting(player)
 
     else:
+        world.draw()
+        player.update(world)
         text = win_font.render("YOU WIN!", True, (255,255,255))
         text_rect = text.get_rect(center=(500,500))
         screen.blit(text, text_rect)
