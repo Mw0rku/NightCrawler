@@ -249,6 +249,8 @@ class World():
         self.darkness = pygame.Surface(
             (screen_width, screen_height), pygame.SRCALPHA
         )
+        self.player_light = self.gradiant_light(80)
+        self.campfire_light = self.gradiant_light(100)
 
         self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
