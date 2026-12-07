@@ -134,8 +134,8 @@ class Player():
                 world.torches_deposited += 1
                 self.carrying_torch = False
 
-                if world.torches_deposited == 4:
-                    world.code_reveal = True
+                if world.torches_deposited == len(world.torches):
+                    world.end_reveal = True
 
 
         screen.blit(self.image, self.rect)
@@ -244,7 +244,7 @@ class World():
         ]
 
         self.torches_deposited = 0
-        self.code_reveal  = False
+        self.end_reveal  = False
 
         self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
