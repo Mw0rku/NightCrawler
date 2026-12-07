@@ -275,8 +275,15 @@ while run == True:
     clock.tick(60)
     screen.fill((0,0,0))
 
-    world.draw()
-    player.update(world)
+    if world.end_reveal == False:
+        world.draw()
+        player.update(world)
+
+    else:
+        text = win_font.render("YOU WIN!", True, (255,255,255))
+        text_rect = text.get_rect(center=(500,500))
+        screen.blit(text, text_rect)
+        
     for event in  pygame.event.get():
         if event.type  == pygame.QUIT:
             run = False
