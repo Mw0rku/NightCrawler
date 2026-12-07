@@ -8,6 +8,7 @@ screen_height = 1000
 
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption('Platformer')
+win_font = pygame.font.Font(none, 100)
 
 
 class Player():
@@ -283,7 +284,7 @@ while run == True:
         text = win_font.render("YOU WIN!", True, (255,255,255))
         text_rect = text.get_rect(center=(500,500))
         screen.blit(text, text_rect)
-        
+
     for event in  pygame.event.get():
         if event.type  == pygame.QUIT:
             run = False
