@@ -289,6 +289,10 @@ class World():
 
         self.previous_deposited = self.torches_deposited
 
+        player_rect =  self.player_light.get_rect(
+            center= player.hitbox.center
+        )
+
 
         screen.blit(self.darkness, (0,0))
 
