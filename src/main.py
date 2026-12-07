@@ -245,6 +245,7 @@ class World():
         ]
 
         self.torches_deposited = 0
+        self.previous_deposited = 0
         self.end_reveal  = False
         self.darkness = pygame.Surface(
             (screen_width, screen_height), pygame.SRCALPHA
@@ -281,11 +282,10 @@ class World():
 
         self.darkness.fill((0,0,0,255))
 
-        pygame.draw.circle(self.darkness, (0,0,0,0), player.hitbox.center,80)
+        if self.previous_deposited != self.torches_deposited
 
         radius = 100 + self.torches_deposited * 200
 
-        pygame.draw.circle(self.darkness, (0,0,0,0), self.campfire.rect.center ,radius)
 
         screen.blit(self.darkness, (0,0))
 
