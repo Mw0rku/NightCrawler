@@ -318,32 +318,36 @@ class World():
 
 
 
-world  = World()
-player = Player(500,screen_height - 140 )
+def main():
+    world  = World()
+    player = Player(500,screen_height - 140 )
 
-clock = pygame.time.Clock()
+    clock = pygame.time.Clock()
 
-run = True
-while run == True:
+    run = True
+    while run == True:
 
-    clock.tick(60)
+        clock.tick(60)
 
-    if world.end_reveal == False:
-        world.draw()
-        player.update(world)
-        world.lighting(player)
+        if world.end_reveal == False:
+            world.draw()
+            player.update(world)
+            world.lighting(player)
 
-    else:
-        world.draw()
-        player.update(world)
-        text = win_font.render("YOU WIN!", True, (255,255,255))
-        text_rect = text.get_rect(center=(500,500))
-        screen.blit(text, text_rect)
+        else:
+            world.draw()
+            player.update(world)
+            text = win_font.render("YOU WIN!", True, (255,255,255))
+            text_rect = text.get_rect(center=(500,500))
+            screen.blit(text, text_rect)
 
-    for event in  pygame.event.get():
-        if event.type  == pygame.QUIT:
-            run = False
+        for event in  pygame.event.get():
+            if event.type  == pygame.QUIT:
+                run = False
 
-    pygame.display.update()
+        pygame.display.update()
 
-pygame.quit()
+    pygame.quit()
+
+if __name__ == "__main__":
+    main()
