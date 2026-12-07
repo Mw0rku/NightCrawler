@@ -285,6 +285,9 @@ class World():
         if self.previous_deposited != self.torches_deposited
 
         radius = 100 + self.torches_deposited * 200
+        self.campfire_light= self.gradiant_light(radius)
+
+        self.previous_deposited = self.torches_deposited
 
 
         screen.blit(self.darkness, (0,0))
