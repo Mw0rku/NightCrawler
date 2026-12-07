@@ -295,6 +295,7 @@ while run == True:
     if world.end_reveal == False:
         world.draw()
         player.update(world)
+        world.lighting(player)
 
     else:
         text = win_font.render("YOU WIN!", True, (255,255,255))
