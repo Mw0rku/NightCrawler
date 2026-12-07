@@ -1,5 +1,5 @@
 # NightCrawler
-A 2D platformer created used pygame that requires the player to navigate a dark room to collect four torches scattered throughout the environment
+A 2D platformer created using pygame that requires the player to navigate a dark room to collect four torches scattered throughout the environment.
 The player can only carry one torch at a given time and must successfully deposit each torch in order to complete the game. Each deposit will grant the player with more room visibility 
 
 # Features
