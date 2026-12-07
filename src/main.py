@@ -3,6 +3,12 @@ from pygame.locals import *
 
 pygame.init()
 
+pygame.mixer.init()
+
+pygame.mixer.music.load("../assets/Music/game music.mp3")
+pygame.mixer.set_volume(0.8)
+pygame.mixer.music.player(-1)
+
 screen_width = 1000
 screen_height = 1000
 
