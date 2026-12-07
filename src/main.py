@@ -8,7 +8,7 @@ screen_height = 1000
 
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption('Platformer')
-win_font = pygame.font.Font(none, 100)
+win_font = pygame.font.Font(None, 100)
 
 
 class Player():
@@ -246,6 +246,9 @@ class World():
 
         self.torches_deposited = 0
         self.end_reveal  = False
+        self.darkness = pygame.Surface(
+            (screen_width, screen_height), pygame.SRCALPHA
+        )
 
         self.background = pygame.image.load("../assets/sprites/Background.png").convert()
         self.background = pygame.transform.scale(self.background, (100,100))
